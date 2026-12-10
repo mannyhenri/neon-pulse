@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "epic": "PUL-02",
+  "run_id": "20261210T163341389441000Z-pul-02",
+  "host": "Mannys-Mac-Pro.local",
+  "git_rev": "64e9f17627be14acb6f155083d65eb882f7192a0",
+  "contract_sha256": "510214ff917a6e42161a43b49b495fdd0909f165b511d256618691ce5c8254a4",
+  "started_at": "2026-12-10T16:33:41.389Z",
+  "status": "pass",
+  "metrics": [
+    {
+      "name": "raw_bytes",
+      "value": 4194304.0,
+      "unit": "B"
+    },
+    {
+      "name": "encode_ms",
+      "value": 2.411295,
+      "unit": "ms"
+    },
+    {
+      "name": "decode_ms",
+      "value": 2.521125,
+      "unit": "ms"
+    },
+    {
+      "name": "roundtrip_equal",
+      "value": 1.0,
+      "unit": "bool"
+    }
+  ],
+  "extra": {
+    "payload_sha256": "18ad2ae35fd7fccdc9c4714012b71973d4da6062c5873a60450421bc54b3981d"
+  }
+}

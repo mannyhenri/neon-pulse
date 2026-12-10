@@ -1,0 +1,31 @@
+{
+  "collected_at": "2026-12-10T16:33:40Z",
+  "cpu": {
+    "cores": 48,
+    "model": "Intel(R) Xeon(R) W-3265M CPU @ 2.70GHz"
+  },
+  "gaps": [],
+  "git_rev": "64e9f17627be14acb6f155083d65eb882f7192a0",
+  "hostname": "Mannys-Mac-Pro.local",
+  "network": {
+    "loopback": {
+      "iperf3_throughput_mbps": 39578.25395974118,
+      "ping_rtt_ms": 0.069
+    },
+    "peers": []
+  },
+  "os": {
+    "arch": "x86_64",
+    "kernel": "25.6.0",
+    "name": "macos",
+    "version": "macOS 26.7"
+  },
+  "ram_bytes": 103079215104,
+  "role": "dev/coordinator",
+  "schema_version": "1.0.0",
+  "tool_versions": {
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "iperf3": "iperf 3.22.1 (cJSON 1.7.15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)"
+  }
+}

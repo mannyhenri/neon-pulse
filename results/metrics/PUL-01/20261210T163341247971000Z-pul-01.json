@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "epic": "PUL-01",
+  "run_id": "20261210T163341247971000Z-pul-01",
+  "host": "Mannys-Mac-Pro.local",
+  "git_rev": "64e9f17627be14acb6f155083d65eb882f7192a0",
+  "contract_sha256": "510214ff917a6e42161a43b49b495fdd0909f165b511d256618691ce5c8254a4",
+  "started_at": "2026-12-10T16:33:41.247Z",
+  "status": "pass",
+  "metrics": [
+    {
+      "name": "tcp_loopback_throughput_mbps",
+      "value": 42140.92952511177,
+      "unit": "Mbit/s"
+    },
+    {
+      "name": "tcp_loopback_rtt_ms",
+      "value": 0.02517,
+      "unit": "ms"
+    }
+  ]
+}
