@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neon-pulse.local/schema/metrics.schema.json",
+  "title": "Neon Pulse baseline run record",
+  "description": "One run of one epic's baseline. Shared by PUL-01, PUL-02 and PUL-04; written to results/metrics/<epic>/<run_id>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "epic", "run_id", "host", "git_rev", "contract_sha256", "started_at", "status", "metrics"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "epic": { "enum": ["PUL-01", "PUL-02", "PUL-04"] },
+    "run_id": { "type": "string", "pattern": "^[0-9]{8}T[0-9]{15}Z-pul-0[1-4]$" },
+    "host": { "type": "string", "minLength": 1 },
+    "git_rev": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+    "contract_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "started_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "status": { "enum": ["pass", "fail"] },
+    "metrics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "unit"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+          "value": { "type": "number" },
+          "unit": { "type": "string" }
+        }
+      }
+    },
+    "extra": {
+      "description": "Non-numeric facts about the run (payload_sha256, error, failing_epics).",
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

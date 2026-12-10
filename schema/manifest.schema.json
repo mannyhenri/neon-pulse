@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neon-pulse.local/schema/manifest.schema.json",
+  "title": "Neon Pulse host hardware manifest",
+  "description": "What one lab host has, collected locally by `neon-lab manifest`; written to results/manifests/<hostname>.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "hostname", "os", "cpu", "ram_bytes", "tool_versions", "network", "gaps", "git_rev", "collected_at"],
+  "$defs": {
+    "nullableString": { "type": ["string", "null"] },
+    "nullableNumber": { "type": ["number", "null"] }
+  },
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "hostname": { "type": "string", "minLength": 1 },
+    "role": { "$ref": "#/$defs/nullableString" },
+    "os": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "kernel", "arch"],
+      "properties": {
+        "name": { "enum": ["macos", "linux", "windows"] },
+        "version": { "$ref": "#/$defs/nullableString" },
+        "kernel": { "$ref": "#/$defs/nullableString" },
+        "arch": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model", "cores"],
+      "properties": {
+        "model": { "type": "string", "minLength": 1 },
+        "cores": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "ram_bytes": { "type": "integer", "minimum": 1 },
+    "tool_versions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rustc", "cargo", "iperf3"],
+      "properties": {
+        "rustc": { "$ref": "#/$defs/nullableString" },
+        "cargo": { "$ref": "#/$defs/nullableString" },
+        "iperf3": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["loopback", "peers"],
+      "properties": {
+        "loopback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["iperf3_throughput_mbps", "ping_rtt_ms"],
+          "properties": {
+            "iperf3_throughput_mbps": { "$ref": "#/$defs/nullableNumber" },
+            "ping_rtt_ms": { "$ref": "#/$defs/nullableNumber" }
+          }
+        },
+        "peers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["host", "status", "iperf3_throughput_mbps", "ping_rtt_ms"],
+            "properties": {
+              "host": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["reachable", "unreachable"] },
+              "iperf3_throughput_mbps": { "$ref": "#/$defs/nullableNumber" },
+              "ping_rtt_ms": { "$ref": "#/$defs/nullableNumber" }
+            }
+          }
+        }
+      }
+    },
+    "gaps": {
+      "description": "Facts as found (missing tool, unreachable peer); not judged against any rule.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "git_rev": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+    "collected_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    }
+  }
+}

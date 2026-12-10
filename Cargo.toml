@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/neon-lab"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+rust-version = "1.94"
+license = "MIT"

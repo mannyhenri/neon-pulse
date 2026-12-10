@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env
+*.log
+
+# LAB-01: build output, caches
+target/
+.cache/
+__pycache__/
