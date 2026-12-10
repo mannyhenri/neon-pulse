@@ -1,0 +1,12 @@
+# Neon Pulse V1 experiment contract (LAB-01). Frozen: change only through an explicit re-freeze
+# (see README "Experiment contract (LAB-01)"). Baselines read this file and never write it.
+# contract_sha256 in every metrics record is the sha256 of this file's bytes.
+
+schema_version = "1.0.0"
+# Repo HEAD when the contract was frozen (the commit before the one that adds this file).
+git_rev = "257700ec6b4595da7dc077a0234824dd345be6e3"
+seed = 1234
+
+[tools]
+rustc = "1.94.0"
+iperf3 = "3.22.1"
